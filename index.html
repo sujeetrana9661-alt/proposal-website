@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Proposal for You 💖</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: white;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px #00000033;
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.3s ease;
+    }
+    #yesBtn {
+      background-color: #32cd32;
+      color: white;
+    }
+    #noBtn {
+      background-color: #ff4444;
+      color: white;
+      position: absolute;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      color: #fff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Will you be mine forever? 💕</h1>
+  
+  <div>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <div id="message"></div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    yesBtn.addEventListener("click", () => {
+      message.innerHTML = "Yay! You made me the happiest person alive! 💍💖";
+    });
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth));
+      const y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight));
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      message.innerHTML = "Please 🥺";
+    });
+  </script>
+</body>
+</html>
